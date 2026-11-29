@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free CV Maker Pakistan — 6 Templates, Instant PDF, No Signup | Mirza Tayyab</title>
+  <meta name="description" content="Free online CV maker for Pakistan with 6 templates, instant browser-based PDF export, zero server upload, and no signup or watermark required." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b82f6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='white'%3EMT%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts for App UI & Fixed Template Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="templates.css" />
+</head>
+<body>
+  <!-- Website-Integrated Header -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="https://tayyabinfo.com/cv-maker/" class="brand-logo" aria-label=" Tayyab Mughal Home">
+        <span class="brand-badge">MT</span>
+        <span class="brand-text">
+          <strong>TAYYAB MUGHAL</strong>
+          <small>Free CV Maker PK</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Website Navigation">
+        <a href="https://tayyabinfo.com/" class="nav-cta">Main Site &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== STAGE 1: STEP-BY-STEP WIZARD FORM ==================== -->
+    <section id="stage-wizard" class="stage-wizard no-print" aria-label="CV Data Input Wizard">
+      <div class="container wizard-shell">
+        <div class="wizard-intro">
+          <div class="intro-top">
+            <span class="pill-badge">100% Client-Side &bull; No Signup &bull; No Watermark</span>
+            <div class="utility-actions">
+              <button type="button" id="btn-load-sample" class="btn-ghost-sm">Fill Sample Data</button>
+              <button type="button" id="btn-reset-all" class="btn-ghost-sm btn-danger-text">Clear</button>
+            </div>
+          </div>
+          <h1>Free Online CV Maker for Pakistan — Instant PDF</h1>
+          <p>Fill in your details step by step and preview 6 ready-made CV templates directly in your browser. Everything runs locally on your device—no account, no server upload, and no watermark.</p>
+        </div>
+
+        <!-- Progress Header -->
+        <div class="wizard-progress-card">
+          <div class="progress-meta">
+            <span id="wizard-step-label" class="step-label">Step 1 of 6 — Personal Info</span>
+            <span id="wizard-percent-label" class="percent-label">17%</span>
+          </div>
+          <div id="wizard-progress-track" class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
+            <div id="wizard-progress-bar" class="progress-fill" style="width: 17%;"></div>
+          </div>
+          <div id="wizard-step-dots" class="step-dots" aria-label="Form Steps">
+            <button type="button" class="step-dot is-active" data-goto-step="1">1. Info</button>
+            <button type="button" class="step-dot" data-goto-step="2">2. Summary</button>
+            <button type="button" class="step-dot" data-goto-step="3">3. Work</button>
+            <button type="button" class="step-dot" data-goto-step="4">4. Education</button>
+            <button type="button" class="step-dot" data-goto-step="5">5. Skills</button>
+            <button type="button" class="step-dot" data-goto-step="6">6. Extras</button>
+          </div>
+        </div>
+
+        <!-- Step Form Card -->
+        <form id="cv-wizard-form" class="wizard-card" novalidate>
+          <div id="wizard-steps-container">
+
+            <!-- STEP 1: Personal Info & Optional Photo -->
+            <div class="wizard-step is-active" data-step="1">
+              <div class="step-header">
+                <h2>Personal Details</h2>
+                <p>Enter your contact details for job applications in Pakistan or abroad. Adding a photo is optional.</p>
+              </div>
+
+              <div class="photo-uploader">
+                <div class="photo-avatar-box">
+                  <img id="photo-preview-img" src="" alt="Profile preview" hidden />
+                  <div id="photo-placeholder-box" class="photo-placeholder">
+                    <span>No Photo</span>
+                  </div>
+                </div>
+                <div class="photo-controls">
+                  <label class="field-label">Profile Picture <span class="opt-tag">Optional</span></label>
+                  <p class="field-hint">Skipping a photo works great for ATS-friendly and corporate CVs. All 6 layouts adapt cleanly without an image.</p>
+                  <div class="photo-btn-row">
+                    <label for="inp-photo" class="btn-secondary-sm upload-trigger">Upload Photo</label>
+                    <input type="file" id="inp-photo" accept="image/*" hidden />
+                    <button type="button" id="btn-remove-photo" class="btn-ghost-sm btn-danger-text" hidden>Remove Photo</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="inp-fullName" class="field-label">Full Name <span class="req-star">*</span></label>
+                  <input type="text" id="inp-fullName" placeholder="e.g. Ayesha Tariq or Usman Raza" autocomplete="name" required />
+                </div>
+                <div class="field-group">
+                  <label for="inp-jobTitle" class="field-label">Target Role / Job Title <span class="req-star">*</span></label>
+                  <input type="text" id="inp-jobTitle" placeholder="e.g. Accounts Executive or Frontend Developer" autocomplete="organization-title" required />
+                </div>
+                <div class="field-group">
+                  <label for="inp-email" class="field-label">Email Address</label>
+                  <input type="email" id="inp-email" placeholder="e.g. name@example.com" autocomplete="email" />
+                </div>
+                <div class="field-group">
+                  <label for="inp-phone" class="field-label">Phone / WhatsApp Number</label>
+                  <input type="tel" id="inp-phone" placeholder="e.g. +92 300 1234567" autocomplete="tel" />
+                </div>
+                <div class="field-group">
+                  <label for="inp-location" class="field-label">City, Province / Country</label>
+                  <input type="text" id="inp-location" placeholder="e.g. Lahore, Punjab, Pakistan" autocomplete="address-level2" />
+                </div>
+                <div class="field-group">
+                  <label for="inp-website" class="field-label">Portfolio / Website <span class="opt-tag">Optional</span></label>
+                  <input type="text" id="inp-website" placeholder="e.g. tayyabinfo.com" autocomplete="url" />
+                </div>
+                <div class="field-group field-span-2">
+                  <label for="inp-linkedin" class="field-label">LinkedIn / GitHub Profile <span class="opt-tag">Optional</span></label>
+                  <input type="text" id="inp-linkedin" placeholder="e.g. linkedin.com/in/your-profile" />
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: Summary -->
+            <div class="wizard-step" data-step="2">
+              <div class="step-header">
+                <h2>Career Summary / Objective</h2>
+                <p>Write 2–4 clear sentences highlighting your strengths, degree or experience, and target role.</p>
+              </div>
+              <div class="field-group">
+                <label for="inp-summary" class="field-label">Professional Summary</label>
+                <textarea id="inp-summary" rows="6" placeholder="Detail-oriented graduate or professional with practical experience in operations, customer coordination, or web development. Focused on accurate execution, clear communication, and reliable results..."></textarea>
+                <span class="field-hint">Keep it around 35–65 words so recruiters can scan your value in seconds.</span>
+              </div>
+            </div>
+
+            <!-- STEP 3: Work Experience -->
+            <div class="wizard-step" data-step="3">
+              <div class="step-header">
+                <h2>Work Experience &amp; Internships</h2>
+                <p>List your most recent job or internship first. Fresh graduates can skip this step or add internships and projects.</p>
+              </div>
+              <div id="experience-list" class="repeater-list"></div>
+              <button type="button" id="btn-add-experience" class="btn-add-block">+ Add Work Experience</button>
+            </div>
+
+            <!-- STEP 4: Education -->
+            <div class="wizard-step" data-step="4">
+              <div class="step-header">
+                <h2>Education &amp; Qualifications</h2>
+                <p>Add your degrees (BS, BBA, B.Ed, FSC, Matric), institutes, and completion years.</p>
+              </div>
+              <div id="education-list" class="repeater-list"></div>
+              <button type="button" id="btn-add-education" class="btn-add-block">+ Add Education</button>
+            </div>
+
+            <!-- STEP 5: Skills & Languages -->
+            <div class="wizard-step" data-step="5">
+              <div class="step-header">
+                <h2>Skills &amp; Languages</h2>
+                <p>Add technical and workplace skills along with languages you speak or write (such as English and Urdu).</p>
+              </div>
+
+              <div class="sub-block">
+                <div class="sub-block-head">
+                  <h3>Key Skills</h3>
+                  <button type="button" id="btn-add-skill" class="btn-secondary-sm">+ Add Blank Row</button>
+                </div>
+                <div class="quick-add-row">
+                  <input type="text" id="skill-quick-input" placeholder="Type a skill (e.g. MS Excel, Communication, HTML/CSS) and click Add" />
+                  <button type="button" id="btn-quick-add-skill" class="btn-primary-sm">Add</button>
+                </div>
+                <div id="skills-list" class="repeater-list"></div>
+              </div>
+
+              <div class="sub-block">
+                <div class="sub-block-head">
+                  <h3>Languages</h3>
+                  <button type="button" id="btn-add-language" class="btn-secondary-sm">+ Add Language</button>
+                </div>
+                <div id="languages-list" class="repeater-list"></div>
+              </div>
+            </div>
+
+            <!-- STEP 6: Hobbies, Reference & Generate -->
+            <div class="wizard-step" data-step="6">
+              <div class="step-header">
+                <h2>Interests &amp; Optional Reference</h2>
+                <p>Pick optional interests and reference details, then generate all 6 CV templates at once.</p>
+              </div>
+
+              <div class="sub-block">
+                <label class="field-label">Interests &amp; Activities <span class="opt-tag">Optional</span></label>
+                <div id="hobby-presets" class="chip-grid">
+                  <button type="button" class="preset-chip" data-hobby="Reading">Reading</button>
+                  <button type="button" class="preset-chip" data-hobby="Writing">Writing</button>
+                  <button type="button" class="preset-chip" data-hobby="Sketching">Sketching</button>
+                  <button type="button" class="preset-chip" data-hobby="Photography">Photography</button>
+                  <button type="button" class="preset-chip" data-hobby="Traveling">Traveling</button>
+                  <button type="button" class="preset-chip" data-hobby="Music">Music</button>
+                  <button type="button" class="preset-chip" data-hobby="Gaming">Gaming</button>
+                  <button type="button" class="preset-chip" data-hobby="Painting">Painting</button>
+                  <button type="button" class="preset-chip" data-hobby="Coding">Coding</button>
+                </div>
+                <div class="quick-add-row">
+                  <input type="text" id="inp-hobby-custom" placeholder="Add another interest..." />
+                  <button type="button" id="btn-add-hobby" class="btn-secondary-sm">Add Interest</button>
+                </div>
+                <div id="selected-hobbies-list" class="selected-chips"></div>
+              </div>
+
+              <div class="sub-block">
+                <label class="field-label">Reference Details <span class="opt-tag">Optional — shown on Design #5</span></label>
+                <div class="form-grid">
+                  <div class="field-group">
+                    <input type="text" id="inp-ref-name" placeholder="Reference Full Name" />
+                  </div>
+                  <div class="field-group">
+                    <input type="text" id="inp-ref-role" placeholder="Designation &amp; Organization" />
+                  </div>
+                  <div class="field-group">
+                    <input type="tel" id="inp-ref-phone" placeholder="Reference Phone (+92...)" />
+                  </div>
+                  <div class="field-group">
+                    <input type="email" id="inp-ref-email" placeholder="Reference Email" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Wizard Footer Actions -->
+          <div class="wizard-actions">
+            <button type="button" id="btn-prev-step" class="btn-secondary" hidden>&#8592; Back</button>
+            <div class="wizard-actions-right">
+              <button type="button" id="btn-skip-step" class="btn-ghost" hidden>Skip</button>
+              <button type="button" id="btn-next-step" class="btn-primary">Next Step &#8594;</button>
+              <button type="submit" id="btn-generate-cvs" class="btn-accent" hidden>Generate All 6 CV Designs &#8594;</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Search-Indexable CV Format Guide & FAQ (Hidden When Printing) -->
+        <article class="cv-seo-guide" aria-label="Pakistan CV Format Guide and Frequently Asked Questions">
+          <h2>CV Format in Pakistan — Quick Guide for Job Seekers</h2>
+          <p>Whether you are applying for a first job in Pakistan, moving into corporate or IT roles, or sending an application abroad, keep your CV clear, accurate, and easy to scan:</p>
+          <ul>
+            <li><strong>Length:</strong> Keep entry-level and fresher CVs to <strong>1 page</strong>, and experienced CVs to <strong>1–2 pages</strong> with concise bullet points focused on outcomes.</li>
+            <li><strong>Personal Details:</strong> Include your full name, target role, phone/WhatsApp number, email address, and city. Only add a photo or extra details when the role or template fits.</li>
+            <li><strong>6 Ready Layouts:</strong> Compare all 6 built-in templates in one view, tweak accent colors if you want, and export a clean PDF without watermarks.</li>
+          </ul>
+
+          <h3>Frequently Asked Questions</h3>
+          <dl>
+            <dt>Is this CV maker in Pakistan really free with no watermark?</dt>
+            <dd>Yes. You can fill in your details, preview all 6 templates, and download your CV PDF without paying or adding watermarks.</dd>
+
+            <dt>Are my personal details uploaded or saved on a server?</dt>
+            <dd>No. Your CV data and preview run 100% client-side in your browser, so your information stays on your own device.</dd>
+
+            <dt>Can I create and download my CV on a mobile phone?</dt>
+            <dd>Yes. The step-by-step form and live template preview work on both smartphones and desktop computers.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: ALL 6 FIXED DESIGNS SHOWCASE ==================== -->
+    <section id="stage-showcase" class="stage-showcase" hidden aria-label="6 CV Designs Preview">
+      <div class="showcase-sticky-bar no-print">
+        <div class="container sticky-bar-inner">
+          <div class="sticky-left">
+            <button type="button" id="btn-back-to-form" class="btn-secondary-sm">&#8592; Edit My Details</button>
+            <span class="showcase-count-badge">6 Templates Ready</span>
+          </div>
+
+          <nav id="showcase-jump-nav" class="jump-pills" aria-label="Jump to Template"></nav>
+
+          <div>
+            <button type="button" id="btn-reset-all-themes" class="btn-ghost-sm">Reset Original Colors</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container showcase-intro no-print">
+        <h2>Your 6 Ready-to-Use CV Templates</h2>
+        <p>Compare all 6 fixed templates side by side with your details. Adjust colors if needed, inspect full size, or click <strong>Download PDF</strong> on your preferred layout.</p>
+      </div>
+
+      <div id="templates-feed" class="container templates-feed"></div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Zoom Preview Modal -->
+  <div id="zoom-modal" class="zoom-modal no-print" hidden role="dialog" aria-modal="true" aria-label="Zoomed CV Preview">
+    <div class="zoom-modal-bar">
+      <span id="zoom-modal-title">Full Size CV Preview</span>
+      <div class="zoom-modal-actions">
+        <button type="button" id="btn-zoom-print" class="btn-primary-sm">Download PDF</button>
+        <button type="button" id="btn-close-zoom" class="btn-secondary-sm">Close &#10005;</button>
+      </div>
+    </div>
+    <div id="zoom-modal-body" class="zoom-modal-body"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="app-toast" class="app-toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <!-- Website-Integrated Footer -->
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <p>&copy; 2026  Tayyab. Mughal Rights Reserved.</p>
+      <div class="footer-links">
+        <span>|</span>
+        <a href="https://wa.me/923206953900" target="_blank" rel="noopener noreferrer">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modular JavaScript (3 files) -->
+  <script defer src="core.js"></script>
+  <script defer src="templates.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
